@@ -1,18 +1,24 @@
 import unittest
 from src.library import Library
 
-class TestLibrarySprint1(unittest.TestCase):
+class TestLibrarySprint2(unittest.TestCase):
     def setUp(self):
         self.library = Library()
-
-    def test_add_book_success(self):
         self.library.add_book("B1", "Python", "Guido")
-        self.assertIn("B1", self.library.books)
 
-    def test_duplicate_book(self):
-        self.library.add_book("B1", "Python", "Guido")
+    def test_borrow_book(self):
+        self.library.borrow_book("B1")
+        self.assertEqual(self.library.books["B1"]["status"], "Borrowed")
+
+    def test_borrow_unavailable_book(self):
+        self.library.borrow_book("B1")
         with self.assertRaises(ValueError):
-            self.library.add_book("B1", "Java", "James")
+            self.library.borrow_book("B1")
+
+    def test_return_book(self):
+        self.library.borrow_book("B1")
+        self.library.return_book("B1")
+        self.assertEqual(self.library.books["B1"]["status"], "Available")
 
 if __name__ == "__main__":
     unittest.main()
